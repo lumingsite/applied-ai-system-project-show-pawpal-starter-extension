@@ -1,0 +1,34 @@
+[
+  {"breed": "Golden Retriever", "category": "walk", "recommended_duration_min": 45, "recommended_priority": "high", "note": "High-energy retriever breed; needs substantial daily exercise to avoid destructive behavior."},
+  {"breed": "Golden Retriever", "category": "grooming", "recommended_duration_min": 20, "recommended_priority": "medium", "note": "Heavy double coat sheds year-round; brushing a few times a week reduces shedding and mats."},
+  {"breed": "Golden Retriever", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "high", "note": "Prone to overeating and joint strain; consistent portioned meal times matter."},
+
+  {"breed": "Labrador Retriever", "category": "walk", "recommended_duration_min": 45, "recommended_priority": "high", "note": "Very high energy; needs vigorous daily exercise to prevent weight gain."},
+  {"breed": "Labrador Retriever", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "high", "note": "Prone to obesity; portion control is important."},
+
+  {"breed": "Poodle", "category": "grooming", "recommended_duration_min": 30, "recommended_priority": "high", "note": "Curly coat mats easily without regular brushing and periodic professional grooming."},
+  {"breed": "Poodle", "category": "walk", "recommended_duration_min": 30, "recommended_priority": "medium", "note": "Active but adaptable breed; moderate daily exercise is enough."},
+
+  {"breed": "Beagle", "category": "walk", "recommended_duration_min": 30, "recommended_priority": "high", "note": "Scent hound with strong exercise needs; under-exercised beagles tend to bark and dig."},
+  {"breed": "Beagle", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "medium", "note": "Prone to begging and overeating; stick to scheduled portions."},
+
+  {"breed": "Tabby Cat", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "high", "note": "Indoor cats do best with small, consistent meals rather than free feeding."},
+  {"breed": "Tabby Cat", "category": "enrichment", "recommended_duration_min": 15, "recommended_priority": "medium", "note": "Indoor cats need play sessions to prevent boredom and weight gain."},
+  {"breed": "Tabby Cat", "category": "grooming", "recommended_duration_min": 10, "recommended_priority": "low", "note": "Short coat needs only occasional brushing."},
+  {"breed": "Tabby Cat", "category": "health", "recommended_duration_min": 60, "recommended_priority": "high", "note": "Annual checkup recommended; indoor cats can still need dental and weight monitoring."},
+
+  {"breed": "Persian Cat", "category": "grooming", "recommended_duration_min": 20, "recommended_priority": "high", "note": "Long coat mats quickly; needs daily brushing."},
+  {"breed": "Persian Cat", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "medium", "note": "Flat-faced breed can be a slower, messier eater; shallow dishes help."},
+
+  {"breed": "Rabbit", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "high", "note": "Needs constant access to hay plus scheduled fresh vegetables."},
+  {"breed": "Rabbit", "category": "enrichment", "recommended_duration_min": 20, "recommended_priority": "medium", "note": "Needs supervised out-of-cage time daily to stay active."},
+
+  {"breed": "Parakeet", "category": "feeding", "recommended_duration_min": 5, "recommended_priority": "medium", "note": "Small daily portions of seed/pellet mix plus fresh water."},
+  {"breed": "Parakeet", "category": "enrichment", "recommended_duration_min": 15, "recommended_priority": "medium", "note": "Social bird; benefits from daily out-of-cage interaction."},
+
+  {"breed": "generic", "category": "walk", "recommended_duration_min": 30, "recommended_priority": "medium", "note": "General guidance: most dogs benefit from at least one daily walk."},
+  {"breed": "generic", "category": "feeding", "recommended_duration_min": 10, "recommended_priority": "high", "note": "General guidance: keep feeding times consistent."},
+  {"breed": "generic", "category": "grooming", "recommended_duration_min": 15, "recommended_priority": "low", "note": "General guidance: regular grooming prevents matting and skin issues."},
+  {"breed": "generic", "category": "health", "recommended_duration_min": 60, "recommended_priority": "high", "note": "General guidance: annual vet checkups catch problems early."},
+  {"breed": "generic", "category": "enrichment", "recommended_duration_min": 15, "recommended_priority": "medium", "note": "General guidance: mental stimulation reduces stress and destructive behavior."}
+]
