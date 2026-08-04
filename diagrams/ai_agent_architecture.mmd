@@ -1,0 +1,54 @@
+flowchart TD
+    %% PawPal+ Agentic + RAG architecture — task intake and schedule explanation pipeline
+
+    U[["User: free-text task description\n(e.g. 'dog needs a walk and vet visit tomorrow, got an hour')"]]
+
+    subgraph RAG["Retrieval (RAG)"]
+        KB[(care_guidelines.json\nbreed/category care corpus)]
+        RET["retrieve_guideline(breed, category)\nkeyword match, generic fallback"]
+        KB --> RET
+    end
+
+    subgraph AGENT["Agent (LLM)"]
+        PARSE["parse_task_from_text()\nLLM extracts Task fields from NL input,\nfills gaps using retrieved guideline"]
+    end
+
+    subgraph GUARD["Guardrail / Validation"]
+        VAL{"Task(**fields)\nvalidates via Task.__post_init__"}
+        RETRY["Retry once:\nfeed ValueError back to LLM"]
+        FAIL["Surface clean error\n(no crash)"]
+    end
+
+    subgraph HUMAN["Human-in-the-loop"]
+        CONFIRM{"User reviews parsed fields\nin Streamlit UI"}
+        REJECT["Discard draft"]
+    end
+
+    subgraph CORE["Existing deterministic core"]
+        ADD["pet.add_task(task)"]
+        SCHED["Scheduler.generate_schedule()\ndetect_conflicts()"]
+    end
+
+    subgraph EXPLAIN["Agent (LLM) — output stage"]
+        NLEX["explain_schedule_nl()\nLLM rewrites Scheduler.explain()\noutput in plain language,\ngrounded in actual schedule data"]
+    end
+
+    LOG[("pawpal_agent.log\nlogs: NL input, retrieved chunk,\nparsed JSON, validation result,\nretries, final output")]
+
+    O[["User sees: parsed task confirmation,\nconflict warnings, daily plan,\nNL explanation"]]
+
+    U --> PARSE
+    U -.pet breed/task category.-> RET
+    RET -.retrieved guideline.-> PARSE
+    PARSE --> VAL
+    VAL -- invalid --> RETRY
+    RETRY --> PARSE
+    VAL -- invalid twice --> FAIL --> O
+    VAL -- valid --> CONFIRM
+    CONFIRM -- approve --> ADD --> SCHED --> NLEX --> O
+    CONFIRM -- reject --> REJECT --> O
+
+    PARSE -.-> LOG
+    RET -.-> LOG
+    VAL -.-> LOG
+    NLEX -.-> LOG
