@@ -1,5 +1,6 @@
 import streamlit as st
 from pawpal_system import Owner, Pet, Task, Scheduler
+from ai_assistant import build_task_with_retry, explain_schedule_nl
 
 st.set_page_config(page_title="PawPal+", page_icon="🐾", layout="centered")
 st.title("🐾 PawPal+")
@@ -67,6 +68,45 @@ if st.session_state.owner:
         except ValueError as e:
             st.error(str(e))
 
+    st.markdown("**🤖 Or describe a task in plain English**")
+    nl_task_input = st.text_input(
+        "Task description",
+        key="nl_task_input",
+        placeholder="e.g. give Mochi her flea medication every week, takes about 5 minutes",
+        label_visibility="collapsed",
+    )
+    if st.button("Parse with AI"):
+        if not nl_task_input.strip():
+            st.warning("Type a task description first.")
+        else:
+            try:
+                draft_task, error = build_task_with_retry(nl_task_input, pet)
+            except Exception as e:
+                draft_task, error = None, f"AI request failed: {e}"
+            st.session_state.ai_draft_task = draft_task
+            st.session_state.ai_draft_error = error
+
+    if st.session_state.get("ai_draft_error"):
+        st.error(st.session_state.ai_draft_error)
+
+    if st.session_state.get("ai_draft_task"):
+        draft = st.session_state.ai_draft_task
+        st.info(
+            f"Parsed: **{draft.name}** — {draft.duration_min} min, priority={draft.priority}, "
+            f"repeats={draft.frequency}, time={draft.time or 'unscheduled'}"
+        )
+        col_confirm, col_reject = st.columns(2)
+        with col_confirm:
+            if st.button("✅ Add this task"):
+                pet.add_task(draft)
+                st.session_state.ai_draft_task = None
+                st.success(f"Added: {draft.name}")
+                st.rerun()
+        with col_reject:
+            if st.button("❌ Discard"):
+                st.session_state.ai_draft_task = None
+                st.rerun()
+
     if pet.tasks:
         st.write(f"Tasks for {pet.name}:")
         st.table([
@@ -121,5 +161,8 @@ if st.session_state.owner:
                 st.markdown("**⏭️ Skipped Tasks**")
                 for pet_, task_, reason in skipped:
                     st.warning(f"[{pet_.name}] {task_.name}: {reason}")
+
+            st.markdown("**💬 AI Explanation**")
+            st.write(explain_schedule_nl(scheduler))
 else:
     st.info("Fill in the profile above to get started.")
